@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+
+        #taskManager {
+
+            width: 400px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .task {
+            background:rgb(181, 244, 87);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        .task input[type="text"] {
+            width: 60%;
+            padding: 5px;
+        }
+      
+
+        .task button {
+            cursor: pointer;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: #999;
+        }
+        .background{
+            position: absolute;
+            top:250px;
+            left: 600px;
+            height: 450px;
+            width: 450px;
+            background-color: plum;
+            border: 2px solid black;
+        }
+        p{
+            position: absolute;
+            top: 200px;
+            left: 290px;
+            font-family: cursive;
+            font-size: larger;
+        }
+       
+    </style>
+</head>
+<body>
+    <p>Enter any Tasks to Acheive or Wishes to Come True on the Notes to Remember in the Future...</p>
+   <img src="./sticky.jpg" alt="" width="1700px" height="800px">
+   <div class="background">
+
+     <div id="taskManager"><br>
+        <h2 style="font-family: Georgia, 'Times New Roman', Times, serif;">Sticky Notes ☺️</h2><br><br>
+        <input type="text" id="newTaskInput" placeholder="Enter a new task" >
+        <button onclick="addTask()">Add Task</button>
+
+        <div id="tasks">
+            <!-- Tasks will be dynamically added here -->
+        </div>
+    </div>
+   </div>
+
+    <script>
+        function addTask() {
+            var newTaskInput = document.getElementById("newTaskInput");
+            var taskText = newTaskInput.value.trim();
+
+            if (taskText === "") {
+                alert("Please enter a task.");
+                return;
+            }
+
+            var tasksContainer = document.getElementById("tasks");
+
+            var taskElement = document.createElement("div");
+            taskElement.className = "task";
+            taskElement.innerHTML = `
+                <input type="text" value="${taskText}" disabled>
+                <button onclick="toggleTask(this)">Done</button>
+                <button onclick="editTask(this)">Edit</button>
+                <button onclick="removeTask(this)">Remove</button>
+            `;
+
+            tasksContainer.appendChild(taskElement);
+            newTaskInput.value = ""; // Clear the input field
+        }
+
+        function toggleTask(button) {
+            var task = button.parentNode;
+            task.classList.toggle("completed");
+
+            var inputField = task.querySelector('input[type="text"]');
+            inputField.disabled = !inputField.disabled;
+
+            button.textContent = task.classList.contains("completed") ? "Undone" : "Done";
+        }
+
+        function editTask(button) {
+            var task = button.parentNode;
+            var inputField = task.querySelector('input[type="text"]');
+            inputField.disabled = !inputField.disabled;
+
+            if (!inputField.disabled) {
+                inputField.focus(); // Set focus when editing starts
+            }
+        }
+
+        function removeTask(button) {
+            var task = button.parentNode;
+            task.parentNode.removeChild(task);
+        }
+    </script>
+</body>
+</html>
